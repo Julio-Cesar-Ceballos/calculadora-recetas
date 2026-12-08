@@ -1,0 +1,26 @@
+{
+  "name": "calculadora-rentabilidad",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "icons": "python scripts/generate_icons.py",
+    "cap:sync": "npm run build && cap sync",
+    "cap:android": "npm run build && cap sync android",
+    "cap:open": "cap open android",
+    "android": "npm run build && cap sync android && cap open android",
+    "assets:android": "cap sync android && npx @capacitor/assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.0.0",
+    "@capacitor/core": "9.0.0",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.0.0"
+  }
+}

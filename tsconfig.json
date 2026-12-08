@@ -1,0 +1,5 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "capacitor.config.ts"],
+  "exclude": ["dist", "android", "node_modules"]
+}
