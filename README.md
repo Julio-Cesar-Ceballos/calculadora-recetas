@@ -96,7 +96,15 @@ Flujo:
 
 En el panel puedes definir título/subtítulo del banner, activar o desactivar la sección, y por cada recomendación: título, descripción, receta/notas, nota de comisión, orden, visibilidad y enlaces (producto, YouTube u otro).
 
-> Nota: `astro dev` no ejecuta las funciones de `/api`. Para probarlas localmente usa `vercel dev`, o despliega en Vercel. En la app Android/Capacitor la sección queda oculta si `/api/banner` no responde.
+> Nota: `astro dev` no ejecuta las funciones de `/api`. Para probarlas localmente usa `vercel dev`, o despliega en Vercel.
+
+Para la app Android/Capacitor, `/api/banner` no existe dentro del APK. Define `PUBLIC_API_BASE_URL=https://tu-dominio.vercel.app` al compilar/sincronizar para que la app lea el banner desde tu despliegue web:
+
+```bash
+PUBLIC_API_BASE_URL=https://tu-dominio.vercel.app npm run cap:android
+```
+
+Si la variable queda vacía, la app intenta `/api/banner` relativo y la sección permanece oculta cuando la API no responde.
 
 ## Instalar como PWA en Android
 
@@ -186,6 +194,8 @@ lib/server/
   turso.js                   # Cliente Turso, schema y auto-creación opcional
   http.js                    # Respuestas JSON y validación ADMIN_KEY
   queries.js                 # Consultas compartidas del banner
+db/
+  schema.sql                 # Esquema SQL de referencia del banner
 public/
   manifest.webmanifest       # Configuración PWA
   sw.js                      # Service Worker offline

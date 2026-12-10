@@ -24,13 +24,21 @@ type BannerData = {
   items: BannerItem[];
 };
 
+const env = import.meta.env as unknown as Record<string, string | undefined>;
+const API_BASE = (env.PUBLIC_API_BASE_URL || '').replace(/\/+$/, '');
+
 const section = document.getElementById('recommendationsSection');
 const titleElement = document.getElementById('recommendationsTitle');
 const subtitleElement = document.getElementById('recommendationsSubtitle');
 const grid = document.getElementById('recommendationsGrid');
 
 if (section && titleElement && subtitleElement && grid) {
-  void loadRecommendations();
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('[recommendations] Elements found, API_BASE =', API_BASE || '(relative)');
+    void loadRecommendations();
+  });
+} else {
+  console.error('[recommendations] Missing DOM elements:', { section, titleElement, subtitleElement, grid });
 }
 
 function createIcon(symbolId: string) {
@@ -108,19 +116,28 @@ function renderItem(item: BannerItem) {
 async function loadRecommendations() {
   if (!section || !titleElement || !subtitleElement || !grid) return;
 
+  console.log('[recommendations] Fetching banner from', `${API_BASE}/api/banner`);
+
   try {
-    const response = await fetch('/api/banner', { headers: { Accept: 'application/json' } });
+    const response = await fetch(`${API_BASE}/api/banner`, { headers: { Accept: 'application/json' } });
+    console.log('[recommendations] Response status:', response.status);
+
     if (!response.ok) {
       section.hidden = true;
       return;
     }
 
     const data = (await response.json()) as BannerData;
+    console.log('[recommendations] Received data:', data);
+
     const banner = data?.banner;
     const items = Array.isArray(data?.items) ? data.items.filter((item) => item.enabled !== false) : [];
 
+    console.log('[recommendations] Parsed banner.enabled =', banner?.enabled, 'items.length =', items.length);
+
     if (!banner?.enabled || items.length === 0) {
       section.hidden = true;
+      console.log('[recommendations] Hiding section: banner enabled =', banner?.enabled, 'items count =', items.length);
       return;
     }
 
@@ -129,7 +146,9 @@ async function loadRecommendations() {
     grid.replaceChildren();
     items.forEach((item) => grid.append(renderItem(item)));
     section.hidden = false;
-  } catch {
+    console.log('[recommendations] Section shown with', items.length, 'items');
+  } catch (error) {
+    console.error('[recommendations] Error loading recommendations:', error);
     section.hidden = true;
   }
 }
