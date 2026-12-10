@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Admin · Calculadora de Rentabilidad"
+  description="Panel privado para configurar recomendaciones y comisiones."
+  noindex
+>
+  <div class="page-shell admin-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <h1>Panel admin</h1>
+          <p>Recomendaciones, comisiones y enlaces.</p>
+        </div>
+      </div>
+      <a class="btn btn-secondary btn-small" href="/">Volver a la app</a>
+    </header>
+
+    <section id="adminLoginCard" class="card admin-login-card">
+      <h2>Acceso restringido</h2>
+      <p class="admin-muted">
+        Ingresa la <code>ADMIN_KEY</code> configurada en Vercel para editar el banner de recomendaciones.
+      </p>
+      <div class="field">
+        <label for="adminKeyInput">ADMIN_KEY</label>
+        <input id="adminKeyInput" type="password" autocomplete="off" placeholder="Pega tu clave" />
+      </div>
+      <div class="form-actions">
+        <button id="adminLoginButton" class="btn btn-primary" type="button">Entrar</button>
+      </div>
+      <p id="adminLoginError" class="admin-error" aria-live="polite"></p>
+    </section>
+
+    <div id="adminApp" hidden>
+      <section class="card admin-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Banner principal</h2>
+            <p class="card-subtitle">Título, subtítulo y visibilidad de la sección pública.</p>
+          </div>
+        </div>
+        <div class="admin-grid admin-grid-2">
+          <div class="field">
+            <label for="bannerTitle">Título</label>
+            <input id="bannerTitle" type="text" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="bannerSubtitle">Subtítulo</label>
+            <input id="bannerSubtitle" type="text" autocomplete="off" />
+          </div>
+        </div>
+        <label class="admin-check">
+          <input id="bannerEnabled" type="checkbox" />
+          Mostrar sección en la app
+        </label>
+        <div class="form-actions">
+          <button id="saveBannerButton" class="btn btn-primary" type="button">Guardar banner</button>
+        </div>
+      </section>
+
+      <section class="card admin-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Recomendaciones</h2>
+            <p class="card-subtitle">Recetas para recomendar, sus comisiones y enlaces a productos o videos.</p>
+          </div>
+          <button id="addItemButton" class="btn btn-secondary btn-small" type="button">Agregar</button>
+        </div>
+        <div id="itemsList" class="admin-items"></div>
+      </section>
+
+      <div class="form-actions admin-footer-actions">
+        <button id="adminLogoutButton" class="btn btn-secondary" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div id="adminToast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    import '../scripts/admin';
+  </script>
+</BaseLayout>

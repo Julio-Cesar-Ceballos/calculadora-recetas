@@ -341,6 +341,14 @@ const socialLinks = [
       </aside>
     </main>
 
+    <section id="recommendationsSection" class="recommendations-section" hidden aria-labelledby="recommendationsTitle">
+      <div class="card recommendations-intro">
+        <h2 class="card-title" id="recommendationsTitle">Recomendaciones para ganar comisiones</h2>
+        <p class="card-subtitle" id="recommendationsSubtitle"></p>
+      </div>
+      <div id="recommendationsGrid" class="recommendations-grid"></div>
+    </section>
+
     <section class="support-section" aria-labelledby="supportTitle">
       <div class="card">
         <div class="card-header">
@@ -594,5 +602,6 @@ const socialLinks = [
 
   <script>
     import '../scripts/calculator';
+    import '../scripts/recommendations';
   </script>
 </BaseLayout>

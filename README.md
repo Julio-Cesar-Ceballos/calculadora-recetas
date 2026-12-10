@@ -13,6 +13,7 @@ Aplicación Astro instalable como PWA y empaquetable como app Android con Capaci
 - **Resumen responsive**: en escritorio queda fijo al lado del formulario; en móvil aparece después de los cálculos para mantener el orden de uso.
 - **Modo claro y oscuro**: cambia automáticamente según el sistema o manualmente.
 - **PWA instalable**: funciona offline después de la primera carga.
+- **Recomendaciones con comisiones**: banner configurable desde `/admin` con recetas, enlaces a productos y videos de YouTube (Turso + Vercel).
 - **Android nativo**: proyecto Capacitor listo para generar APK/AAB.
 
 ## Requisitos
@@ -70,6 +71,32 @@ socials: {
 - **Redes sociales**: cada icono aparece solo si su URL empieza con `http://` o `https://`. Los campos vacíos no se muestran.
 
 Si un campo de apoyo queda vacío, su botón aparecerá deshabilitado.
+
+## Recomendaciones con comisiones (banner + admin)
+
+La app puede mostrar un banner con recetas para recomendar productos y ganar comisiones. Se configura desde un panel secreto en `/admin` y se guarda en Turso.
+
+Endpoints serverless en Vercel:
+
+- `GET /api/banner` público: devuelve el banner y los items activos.
+- `GET|POST /api/admin` protegido por `ADMIN_KEY`: gestiona banner, recomendaciones y enlaces.
+
+Variables de entorno en Vercel:
+
+- `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` (recomendado), o
+- `TURSO_ORG` + `TURSO_PLATFORM_TOKEN` (más `TURSO_DATABASE_NAME` y `TURSO_GROUP` opcionales) para crear la base de datos automáticamente en la primera llamada a `/api/banner`.
+- `ADMIN_KEY`: clave secreta del panel `/admin`.
+
+Flujo:
+
+1. Crea la base de datos en Turso o configura las variables de Platform API.
+2. Agrega las variables en Vercel → Settings → Environment Variables.
+3. Abre `https://tu-app.vercel.app/admin` e ingresa la `ADMIN_KEY`.
+4. La primera llamada crea las tablas `banner_settings`, `recommendations` y `recommendation_links` si no existen.
+
+En el panel puedes definir título/subtítulo del banner, activar o desactivar la sección, y por cada recomendación: título, descripción, receta/notas, nota de comisión, orden, visibilidad y enlaces (producto, YouTube u otro).
+
+> Nota: `astro dev` no ejecuta las funciones de `/api`. Para probarlas localmente usa `vercel dev`, o despliega en Vercel. En la app Android/Capacitor la sección queda oculta si `/api/banner` no responde.
 
 ## Instalar como PWA en Android
 
@@ -143,12 +170,22 @@ npm run assets:android
 ```text
 src/
   pages/index.astro          # Página principal
+  pages/admin.astro          # Panel admin secreto (/admin)
   layouts/BaseLayout.astro   # HTML base, tema y PWA
   styles/global.css          # Diseño responsive claro/oscuro
   scripts/calculator.ts      # Lógica de cálculo y recetas
+  scripts/recommendations.ts # Banner público desde /api/banner
+  scripts/admin.ts           # Panel admin (/api/admin)
   scripts/theme.ts           # Tema claro/oscuro
   scripts/pwa.ts             # Service Worker e instalación
   config/support.ts          # Llave Bre-B, Ko-fi y WhatsApp
+api/
+  banner.js                  # GET público del banner (Vercel Function)
+  admin.js                   # GET/POST protegido por ADMIN_KEY
+lib/server/
+  turso.js                   # Cliente Turso, schema y auto-creación opcional
+  http.js                    # Respuestas JSON y validación ADMIN_KEY
+  queries.js                 # Consultas compartidas del banner
 public/
   manifest.webmanifest       # Configuración PWA
   sw.js                      # Service Worker offline
@@ -161,14 +198,16 @@ vercel.json                  # Headers para PWA en Vercel
 
 ## Privacidad
 
-Las recetas y los datos del formulario se guardan en `localStorage` del dispositivo. No hay backend ni envío de información a servidores.
+Las recetas y los datos del formulario de la calculadora se guardan en `localStorage` del dispositivo. El banner de recomendaciones usa Turso solo para el contenido público que configuras en `/admin`; no almacena datos personales de los usuarios ni las recetas locales de cada persona.
 
 ## Despliegue en Vercel
 
-Vercel detecta Astro automáticamente. Configura:
+Vercel detecta Astro automáticamente y también compila las funciones de `/api`. Configura:
 
 - **Framework preset**: Astro
 - **Build command**: `npm run build`
 - **Output directory**: `dist`
 
-`vercel.json` ya incluye headers para `sw.js`, `manifest.webmanifest` e iconos.
+Agrega las variables de entorno (`TURSO_*` y `ADMIN_KEY`) en Vercel antes del primer despliegue o antes de abrir `/admin`.
+
+`vercel.json` ya incluye headers para `sw.js`, `manifest.webmanifest`, iconos, `/admin` (`noindex`) y `/api/*` (`no-store`).
