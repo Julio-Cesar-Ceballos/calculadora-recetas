@@ -1,0 +1,54 @@
+{
+  "name": "Calculadora de Rentabilidad",
+  "short_name": "Rentabilidad",
+  "description": "Calcula costos, precios, márgenes y rentabilidad de tus productos.",
+  "lang": "es-CO",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#7c3aed",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nueva receta",
+      "short_name": "Nueva",
+      "description": "Limpiar el formulario y empezar una nueva receta",
+      "url": "/"
+    },
+    {
+      "name": "Recetas guardadas",
+      "short_name": "Recetas",
+      "description": "Abrir las recetas guardadas",
+      "url": "/?view=recipes"
+    }
+  ]
+}

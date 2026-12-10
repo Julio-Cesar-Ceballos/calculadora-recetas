@@ -1,0 +1,12 @@
+{
+  "appId": "app.calculadorarentabilidad",
+  "appName": "Calculadora de Rentabilidad",
+  "webDir": "dist",
+  "backgroundColor": "#0f172a",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

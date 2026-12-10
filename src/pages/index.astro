@@ -1,0 +1,588 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  SUPPORT_CONFIG,
+  buildWhatsAppUrl,
+  isBreBConfigured,
+  isHttpUrl,
+  isKoFiConfigured,
+  isWhatsAppConfigured
+} from '../config/support';
+
+const brebReady = isBreBConfigured(SUPPORT_CONFIG.breb.key);
+const kofiReady = isKoFiConfigured(SUPPORT_CONFIG.kofi.url);
+const whatsappReady = isWhatsAppConfigured(SUPPORT_CONFIG.whatsapp.phone);
+const whatsappUrl = buildWhatsAppUrl(SUPPORT_CONFIG.whatsapp.phone, SUPPORT_CONFIG.whatsapp.message);
+const socialLinks = [
+  { id: 'linkedin', label: 'LinkedIn', url: SUPPORT_CONFIG.socials.linkedin, icon: 'i-linkedin' },
+  { id: 'instagram', label: 'Instagram', url: SUPPORT_CONFIG.socials.instagram, icon: 'i-instagram' },
+  { id: 'whatsapp', label: 'WhatsApp', url: whatsappUrl ?? '', icon: 'i-whatsapp' },
+  { id: 'facebook', label: 'Facebook', url: SUPPORT_CONFIG.socials.facebook, icon: 'i-facebook' },
+  { id: 'x', label: 'X', url: SUPPORT_CONFIG.socials.x, icon: 'i-x' },
+  { id: 'youtube', label: 'YouTube', url: SUPPORT_CONFIG.socials.youtube, icon: 'i-youtube' },
+  { id: 'blog', label: 'Blog', url: SUPPORT_CONFIG.socials.blog, icon: 'i-blog' }
+].filter((link) => isHttpUrl(link.url));
+---
+
+<BaseLayout
+  title="Calculadora de Rentabilidad"
+  description="Calcula ingredientes, mano de obra, materiales, margen, punto de equilibrio y rentabilidad de tus productos."
+>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg><use href="#i-calculator" /></svg>
+        </div>
+        <div>
+          <h1>Calculadora de Rentabilidad</h1>
+          <p>Costos reales, márgenes claros y decisiones con datos.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="installAppButton" class="install-button" type="button">
+          <svg aria-hidden="true"><use href="#i-download" /></svg>
+          Instalar app
+        </button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Presentación">
+      <div class="hero-card">
+        <div>
+          <h2>Sabe exactamente cuánto ganas por cada unidad</h2>
+          <p>
+            Suma ingredientes por cantidad y costo unitario, mano de obra, materiales,
+            costos fijos y comisiones para obtener una rentabilidad realista.
+          </p>
+        </div>
+        <span class="status-pill">Listo para calcular</span>
+      </div>
+    </section>
+
+    <main class="calculator-grid">
+      <div class="forms-stack">
+        <section class="card" aria-labelledby="productTitle">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="productTitle">
+                <svg aria-hidden="true"><use href="#i-package" /></svg>
+                Producto
+              </h2>
+              <p class="card-subtitle">Define qué produces, cuántas unidades obtienes y a qué precio vendes.</p>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="productName">Nombre del producto</label>
+              <input id="productName" type="text" placeholder="Ej. Buñuelos de queso" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="unitsProduced">Unidades que salen</label>
+              <input id="unitsProduced" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 40" />
+            </div>
+            <div class="field">
+              <label for="salePrice">Precio de venta por unidad ($)</label>
+              <input id="salePrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 1500" />
+            </div>
+            <div class="field">
+              <label for="commissionPercent">Comisión por venta (%)</label>
+              <input id="commissionPercent" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Ej. 5" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="ingredientsTitle">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="ingredientsTitle">
+                <svg aria-hidden="true"><use href="#i-ingredients" /></svg>
+                Ingredientes
+              </h2>
+              <p class="card-subtitle">Agrega cantidad, unidad y costo por unidad para calcular el costo real.</p>
+            </div>
+          </div>
+          <div class="grid grid-4">
+            <div class="field">
+              <label for="ingredientName">Ingrediente</label>
+              <input id="ingredientName" type="text" placeholder="Ej. Harina de maíz" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="ingredientQty">Cantidad</label>
+              <input id="ingredientQty" type="number" min="0" step="any" inputmode="decimal" placeholder="500" />
+            </div>
+            <div class="field">
+              <label for="ingredientUnit">Unidad</label>
+              <select id="ingredientUnit">
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="ml">ml</option>
+                <option value="L">L</option>
+                <option value="und">und</option>
+                <option value="docena">docena</option>
+                <option value="paquete">paquete</option>
+                <option value="caja">caja</option>
+                <option value="otro">otro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ingredientUnitCost">Costo por unidad ($)</label>
+              <input id="ingredientUnitCost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 8 por g" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="addIngredientButton" class="btn btn-primary" type="button">
+              <svg aria-hidden="true"><use href="#i-plus" /></svg>
+              Agregar ingrediente
+            </button>
+          </div>
+          <div id="ingredientsList" class="item-list" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-labelledby="materialsTitle">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="materialsTitle">
+                <svg aria-hidden="true"><use href="#i-box" /></svg>
+                Empaques y materiales
+              </h2>
+              <p class="card-subtitle">Incluye empaques, gas, energía, hielo, servilletas y demás consumibles.</p>
+            </div>
+          </div>
+          <div class="grid grid-4">
+            <div class="field">
+              <label for="materialName">Material</label>
+              <input id="materialName" type="text" placeholder="Ej. Bolsa para buñuelos" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="materialQty">Cantidad</label>
+              <input id="materialQty" type="number" min="0" step="any" inputmode="decimal" placeholder="40" />
+            </div>
+            <div class="field">
+              <label for="materialUnit">Unidad</label>
+              <select id="materialUnit">
+                <option value="und">und</option>
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="ml">ml</option>
+                <option value="L">L</option>
+                <option value="docena">docena</option>
+                <option value="paquete">paquete</option>
+                <option value="caja">caja</option>
+                <option value="otro">otro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="materialUnitCost">Costo por unidad ($)</label>
+              <input id="materialUnitCost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 50" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="addMaterialButton" class="btn btn-primary" type="button">
+              <svg aria-hidden="true"><use href="#i-plus" /></svg>
+              Agregar material
+            </button>
+          </div>
+          <div id="materialsList" class="item-list" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-labelledby="laborTitle">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="laborTitle">
+                <svg aria-hidden="true"><use href="#i-users" /></svg>
+                Mano de obra
+              </h2>
+              <p class="card-subtitle">Valora tu tiempo para no vender por debajo del costo real.</p>
+            </div>
+          </div>
+          <div class="grid grid-3">
+            <div class="field">
+              <label for="laborDesc">Actividad</label>
+              <input id="laborDesc" type="text" placeholder="Ej. Preparación y cocción" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="laborHours">Horas</label>
+              <input id="laborHours" type="number" min="0" step="0.25" inputmode="decimal" placeholder="Ej. 2.5" />
+            </div>
+            <div class="field">
+              <label for="laborRate">Tarifa por hora ($)</label>
+              <input id="laborRate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 12000" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="addLaborButton" class="btn btn-primary" type="button">
+              <svg aria-hidden="true"><use href="#i-plus" /></svg>
+              Agregar mano de obra
+            </button>
+          </div>
+          <div id="laborList" class="item-list" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-labelledby="fixedCostsTitle">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="fixedCostsTitle">
+                <svg aria-hidden="true"><use href="#i-coins" /></svg>
+                Otros costos del lote
+              </h2>
+              <p class="card-subtitle">Costos adicionales por producir este lote: arriendo, servicios, publicidad o imprevistos.</p>
+            </div>
+          </div>
+          <div class="grid grid-3">
+            <div class="field">
+              <label for="fixedCostName">Concepto</label>
+              <input id="fixedCostName" type="text" placeholder="Ej. Gas del día" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="fixedCostAmount">Costo total ($)</label>
+              <input id="fixedCostAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 8000" />
+            </div>
+            <div class="field">
+              <label for="fixedCostCategory">Categoría</label>
+              <select id="fixedCostCategory">
+                <option value="Servicios">Servicios</option>
+                <option value="Arriendo">Arriendo</option>
+                <option value="Publicidad">Publicidad</option>
+                <option value="Imprevistos">Imprevistos</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="addFixedCostButton" class="btn btn-primary" type="button">
+              <svg aria-hidden="true"><use href="#i-plus" /></svg>
+              Agregar costo
+            </button>
+          </div>
+          <div id="fixedCostsList" class="item-list" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <aside class="summary-card" aria-labelledby="summaryTitle">
+        <div class="summary-header">
+          <div>
+            <h2 id="summaryTitle">Rentabilidad</h2>
+            <p>Resultados actualizados en tiempo real.</p>
+          </div>
+          <span id="profitBadge" class="profit-badge profit-neutral">Sin datos</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-label">Costo total</div>
+            <div id="metricTotalCost" class="metric-value">$0</div>
+            <div class="metric-note">Ingredientes + materiales + mano de obra + otros costos</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Costo por unidad</div>
+            <div id="metricUnitCost" class="metric-value">$0</div>
+            <div class="metric-note">Costo total dividido entre unidades</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Ingreso bruto</div>
+            <div id="metricGrossRevenue" class="metric-value">$0</div>
+            <div class="metric-note">Precio de venta × unidades</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Ingreso neto</div>
+            <div id="metricNetRevenue" class="metric-value">$0</div>
+            <div class="metric-note">Después de comisiones</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Ganancia total</div>
+            <div id="metricTotalProfit" class="metric-value">$0</div>
+            <div class="metric-note">Ingreso neto − costo total</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Ganancia por unidad</div>
+            <div id="metricUnitProfit" class="metric-value">$0</div>
+            <div class="metric-note">Precio neto − costo unitario</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Margen neto</div>
+            <div id="metricMargin" class="metric-value">0%</div>
+            <div class="metric-note">Ganancia ÷ ingreso neto</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Retorno sobre costo</div>
+            <div id="metricMarkup" class="metric-value">0%</div>
+            <div class="metric-note">Ganancia ÷ costo total</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Punto de equilibrio</div>
+            <div id="metricBreakEven" class="metric-value">—</div>
+            <div class="metric-note">Unidades necesarias para cubrir costos</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Precio mínimo sugerido</div>
+            <div id="metricMinimumPrice" class="metric-value">$0</div>
+            <div class="metric-note">Costo unitario + comisión estimada</div>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button id="saveRecipeButton" class="btn btn-primary btn-block" type="button">
+            <svg aria-hidden="true"><use href="#i-save" /></svg>
+            Guardar receta
+          </button>
+          <button id="recipesButton" class="btn btn-secondary btn-block" type="button">
+            <svg aria-hidden="true"><use href="#i-folder" /></svg>
+            Ver recetas guardadas
+          </button>
+          <button id="resetButton" class="btn btn-secondary btn-block" type="button">
+            <svg aria-hidden="true"><use href="#i-reset" /></svg>
+            Nueva receta
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <section class="support-section" aria-labelledby="supportTitle">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="supportTitle">
+              <svg aria-hidden="true"><use href="#i-heart" /></svg>
+              Apoya el proyecto
+            </h2>
+            <p class="card-subtitle">¿Tienes un proyecto personalizado en mente? Escríbeme por WhatsApp. ¿Quieres ver más herramientas y proyectos? Sígueme en mis redes y blog.</p>
+          </div>
+        </div>
+      </div>
+      <div class="support-grid">
+        <article class="support-card">
+          <div class="support-icon breb" aria-hidden="true">
+            <svg><use href="#i-key" /></svg>
+          </div>
+          <h3>Bre-B Colombia</h3>
+          <p>Si esta app te sirvió, puedes invitarme un café con una transferencia Bre-B. Copia la llave y úsala desde tu banco o billetera.</p>
+          {brebReady ? (
+            <div class="support-key-stack">
+              <div class="support-key">Llave: {SUPPORT_CONFIG.breb.key}</div>
+              <div class="support-note">Titular: {SUPPORT_CONFIG.breb.holder}</div>
+            </div>
+          ) : (
+            <div class="support-key">Pendiente: configura la llave en src/config/support.ts</div>
+          )}
+          <button
+            id="copyBreBButton"
+            class="btn btn-primary btn-block"
+            type="button"
+            data-key={SUPPORT_CONFIG.breb.key}
+            disabled={!brebReady}
+          >
+            <svg aria-hidden="true"><use href="#i-copy" /></svg>
+            {SUPPORT_CONFIG.breb.actionLabel}
+          </button>
+        </article>
+
+        <article class="support-card">
+          <div class="support-icon kofi" aria-hidden="true">
+            <svg><use href="#i-coffee" /></svg>
+          </div>
+          <h3>Ko-fi</h3>
+          <p>¿Te fue útil? Invítame un café desde Ko-fi, sin compromiso.</p>
+          {kofiReady ? (
+            <a class="btn btn-primary btn-block" href={SUPPORT_CONFIG.kofi.url} target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-external" /></svg>
+              {SUPPORT_CONFIG.kofi.actionLabel}
+            </a>
+          ) : (
+            <button class="btn btn-secondary btn-block" type="button" disabled>
+              <svg aria-hidden="true"><use href="#i-external" /></svg>
+              Configurar enlace
+            </button>
+          )}
+        </article>
+
+        <article class="support-card">
+          <div class="support-icon whatsapp" aria-hidden="true">
+            <svg><use href="#i-whatsapp" /></svg>
+          </div>
+          <h3>WhatsApp</h3>
+          <p>¿Tienes una idea, encontraste un error o quieres un proyecto personalizado? Escríbeme por WhatsApp.</p>
+          {whatsappReady && whatsappUrl ? (
+            <a class="btn btn-primary btn-block" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              {SUPPORT_CONFIG.whatsapp.actionLabel}
+            </a>
+          ) : (
+            <button class="btn btn-secondary btn-block" type="button" disabled>
+              <svg aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              Configurar número
+            </button>
+          )}
+        </article>
+      </div>
+
+      {socialLinks.length > 0 && (
+        <div class="card social-panel">
+          <h3 class="social-title">Sígueme y explora más proyectos</h3>
+          <p class="social-subtitle">Por aquí comparto más herramientas, ideas y proyectos para emprendedores.</p>
+          <div class="social-links">
+            {socialLinks.map((link) => (
+              <a
+                class="social-link"
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-network={link.id}
+                aria-label={link.label}
+              >
+                <svg aria-hidden="true"><use href={`#${link.icon}`} /></svg>
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+
+    <footer class="footer">
+      <p>Calculadora de Rentabilidad · Privacidad local: tus recetas se guardan solo en este dispositivo.</p>
+    </footer>
+
+    <div class="modal-backdrop" id="recipesModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="recipesTitle">
+        <div class="modal-header">
+          <h2 id="recipesTitle">Recetas guardadas</h2>
+          <button id="closeRecipesButton" class="icon-button" type="button" aria-label="Cerrar recetas guardadas">
+            <svg aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-actions" style="margin-top: 0; margin-bottom: 1rem;">
+            <button id="exportRecipesButton" class="btn btn-secondary btn-small" type="button">
+              <svg aria-hidden="true"><use href="#i-download" /></svg>
+              Exportar
+            </button>
+            <button id="importRecipesButton" class="btn btn-secondary btn-small" type="button">
+              <svg aria-hidden="true"><use href="#i-upload" /></svg>
+              Importar
+            </button>
+            <input id="importRecipesInput" class="sr-only" type="file" accept="application/json,.json" />
+          </div>
+          <div id="savedRecipesList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-calculator" viewBox="0 0 24 24">
+          <rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <rect x="8" y="6" width="8" height="3" rx="1" fill="currentColor" />
+          <path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-package" viewBox="0 0 24 24">
+          <path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="m4 7 8 4 8-4M12 11v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-ingredients" viewBox="0 0 24 24">
+          <path d="M7 3h10v5a5 5 0 0 1-10 0V3Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M9 21h6M10 16h4l1 5H9l1-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-box" viewBox="0 0 24 24">
+          <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M4 7.5 12 12l8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 5.2a3.2 3.2 0 0 1 0 5.9M17.5 14.8a5.5 5.5 0 0 1 3 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-coins" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="7" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" fill="none" stroke="currentColor" stroke-width="1.8" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path d="M5 4h11l3 3v13H5V4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M8 4v5h7V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24">
+          <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+          <path d="M12 20V9m0 0 4 4m-4-4-4 4M5 4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-key" viewBox="0 0 24 24">
+          <circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="m11 12 8-8M16 7l3 3M13 10l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-coffee" viewBox="0 0 24 24">
+          <path d="M5 9h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M8 5c0-1 .8-1 .8-2M12 5c0-1 .8-1 .8-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24">
+          <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5-2-1-1 .8a6.5 6.5 0 0 1-2.8-2.8l.8-1-1-2-1.5 1Z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-external" viewBox="0 0 24 24">
+          <path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+          <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.554V9h3.565v11.452z" />
+        </symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
+        </symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+        </symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M10 9.2 15.5 12 10 14.8V9.2Z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-blog" viewBox="0 0 24 24">
+          <path d="M4 5h13a2 2 0 0 1 2 2v11H6a2 2 0 0 1-2-2V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M8 9h7M8 13h7M8 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </symbol>
+      </defs>
+    </svg>
+  </div>
+
+  <script>
+    import '../scripts/calculator';
+  </script>
+</BaseLayout>

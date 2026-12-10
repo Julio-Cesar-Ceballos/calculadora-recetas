@@ -1,250 +1,159 @@
-# 🧁 Calculadora de Rentabilidad - PWA
+# Calculadora de Rentabilidad
 
-Una aplicación web progresiva (PWA) para calcular la rentabilidad de recetas y productos finales, ideal para emprendedores gastronómicos.
+Aplicación Astro instalable como PWA y empaquetable como app Android con Capacitor. Calcula el costo real de un producto, su precio mínimo, margen, punto de equilibrio y si realmente es rentable.
 
-## ✨ Características
+## Características
 
-### 📊 Cálculo Completo de Costos
-- **Ingredientes**: Agrega nombre, cantidad y costo de cada ingrediente
-- **Mano de Obra**: Calcula el costo basado en horas trabajadas y tarifa por hora
-- **Materiales**: Incluye empaques, gas, electricidad y otros costos
-- **Cálculo automático**: El total se actualiza en tiempo real
+- **Ingredientes y materiales por unidad**: cantidad, unidad y costo unitario.
+- **Mano de obra**: horas trabajadas y tarifa por hora.
+- **Otros costos del lote**: arriendo, servicios, publicidad, imprevistos, etc.
+- **Comisiones por canal de venta**: calcula ingreso bruto, ingreso neto y rentabilidad real.
+- **Métricas avanzadas**: costo total, costo unitario, ganancia total/unitaria, margen neto, retorno sobre costo, punto de equilibrio y precio mínimo sugerido.
+- **Recetas guardadas localmente**: guardar, cargar, eliminar, exportar e importar.
+- **Resumen responsive**: en escritorio queda fijo al lado del formulario; en móvil aparece después de los cálculos para mantener el orden de uso.
+- **Modo claro y oscuro**: cambia automáticamente según el sistema o manualmente.
+- **PWA instalable**: funciona offline después de la primera carga.
+- **Android nativo**: proyecto Capacitor listo para generar APK/AAB.
 
-### 💰 Análisis de Rentabilidad
-- Costo total de producción
-- Costo por unidad
-- Ingreso total estimado
-- Ganancia total y por unidad
-- Margen de ganancia (%)
+## Requisitos
 
-### 💾 Gestión de Recetas
-- Guarda tus recetas localmente en el dispositivo
-- Carga recetas guardadas para reutilizarlas
-- Elimina recetas que ya no necesites
-- Los datos persisten incluso sin conexión
+- Node.js 20 o superior.
+- Para generar la app Android: Android Studio, JDK y Android SDK.
 
-### 📱 PWA (Progressive Web App)
-- **Instalable**: Agrega la app a tu pantalla de inicio
-- **Funciona sin Internet**: Todos los datos se guardan localmente
-- **Responsive**: Se adapta a móvil, tablet y desktop
-- **Rápida**: Carga instantánea después de la primera visita
+## Instalación y uso
 
-### ☕ Sistema de Donaciones
-Integración con tres métodos de pago:
-- **DaviPlata** - Para usuarios en Colombia
-- **Mercado Pago** - Aceptado en toda Latinoamérica
-- **PayPal** - Pagos internacionales
-
-## 🚀 Instalación y Uso
-
-### Opción 1: Uso Directo (Recomendado para pruebas)
-1. Abre el archivo `calculadora-recetas.html` en tu navegador
-2. La app funcionará inmediatamente
-
-### Opción 2: Servidor Local (Para PWA completa)
-Para que funcione como PWA instalable, necesitas servir los archivos desde un servidor:
-
-#### Usando Python:
 ```bash
-# Python 3
-python -m http.server 8000
-
-# Python 2
-python -m SimpleHTTPServer 8000
+npm install
+npm run dev
 ```
 
-#### Usando Node.js (http-server):
+Abre `http://localhost:4321`.
+
+Para generar la versión estática:
+
 ```bash
-npx http-server -p 8000
+npm run build
+npm run preview
 ```
 
-#### Usando PHP:
+La app queda en `dist/`.
+
+## Configurar Bre-B, Ko-fi, WhatsApp y redes sociales
+
+Edita `src/config/support.ts`:
+
+```ts
+breb: {
+  key: '3147508365',
+  holder: 'Tu nombre'
+},
+kofi: {
+  url: 'https://ko-fi.com/TU_USUARIO'
+},
+whatsapp: {
+  phone: '+573147508365',
+  message: 'Hola, vi tu Calculadora de Rentabilidad.'
+},
+socials: {
+  linkedin: 'https://www.linkedin.com/in/TU_USUARIO/',
+  instagram: 'https://www.instagram.com/TU_USUARIO/',
+  facebook: 'https://www.facebook.com/TU_PAGINA/',
+  x: 'https://x.com/TU_USUARIO',
+  youtube: 'https://www.youtube.com/@TU_CANAL',
+  blog: 'https://tublog.com'
+}
+```
+
+- **Bre-B**: la llave puede ser celular, correo, documento o TagAval.
+- **Ko-fi**: usa tu URL pública de Ko-fi.
+- **WhatsApp**: usa formato internacional con `+` o solo números. Para Colombia, un celular `314...` debe ir como `+57314...`.
+- **Redes sociales**: cada icono aparece solo si su URL empieza con `http://` o `https://`. Los campos vacíos no se muestran.
+
+Si un campo de apoyo queda vacío, su botón aparecerá deshabilitado.
+
+## Instalar como PWA en Android
+
+1. Publica el proyecto en un hosting HTTPS, por ejemplo Vercel.
+2. Abre la URL en Chrome Android.
+3. Usa el menú de Chrome → **Instalar app** o **Agregar a pantalla de inicio**.
+4. La app se abrirá en pantalla completa y podrá funcionar offline.
+
+En desarrollo local también puedes probar la instalación desde `http://localhost:4321`.
+
+## Generar la app Android con Capacitor
+
+El proyecto incluye `capacitor.config.json` y la carpeta `android/`.
+
 ```bash
-php -S localhost:8000
+npm run android
 ```
 
-Luego abre `http://localhost:8000/calculadora-recetas.html`
+Esto ejecuta `astro build`, sincroniza `dist/` con Capacitor y abre Android Studio.
 
-### Opción 3: Hosting en Internet
-Sube los archivos a cualquier hosting web:
-- **GitHub Pages** (gratis)
-- **Netlify** (gratis)
-- **Vercel** (gratis)
-- Tu propio servidor web
+También puedes sincronizar manualmente:
 
-## 📖 Guía de Uso
-
-### 1. Información del Producto
-- Ingresa el nombre (ej: "Buñuelos de queso")
-- Indica cuántas unidades salen de la receta (ej: 50 buñuelos)
-
-### 2. Agregar Ingredientes
-- Nombre del ingrediente
-- Cantidad (ej: "500g", "2 tazas")
-- Costo en pesos colombianos
-
-**Ejemplo:**
-- Harina de trigo - 500g - $3,500
-- Queso - 300g - $8,000
-- Huevos - 4 unidades - $2,000
-
-### 3. Agregar Mano de Obra
-- Descripción (ej: "Preparación y cocción")
-- Tiempo en horas (ej: 2.5 horas)
-- Tarifa por hora (ej: $10,000/hora)
-
-El costo se calcula automáticamente: 2.5 × $10,000 = $25,000
-
-### 4. Agregar Materiales
-- Descripción (ej: "Empaques", "Gas", "Servilletas")
-- Cantidad
-- Costo
-
-### 5. Precio de Venta
-- Ingresa el precio al que venderás cada unidad
-
-### 6. Ver Resultados
-El resumen muestra automáticamente:
-- ✅ Costo total de producción
-- ✅ Costo por unidad
-- ✅ Ingreso total si vendes todo
-- ✅ Ganancia total
-- ✅ Ganancia por unidad
-- ✅ Margen de ganancia en porcentaje
-
-### 7. Guardar Receta
-- Haz clic en "💾 Guardar Receta"
-- Tus datos se guardan en el dispositivo
-- Puedes cargarla después desde "📋 Ver Recetas Guardadas"
-
-## 🔧 Personalización
-
-### Configurar Donaciones
-
-#### DaviPlata
-En el código HTML, busca la función `openDaviplata()` y personaliza con tu número:
-
-```javascript
-function openDaviplata() {
-    const numero = '3001234567'; // Tu número DaviPlata
-    alert(`Dona al número DaviPlata: ${numero}`);
-    showToast('¡Gracias por tu apoyo! 💚');
-}
+```bash
+npm run cap:android
+npx cap open android
 ```
 
-#### Mercado Pago
-Obtén tu link de donación en [Mercado Pago](https://www.mercadopago.com.co/) y actualiza:
+Dentro de Android Studio:
 
-```javascript
-function openMercadoPago() {
-    const link = 'https://mpago.la/TU_LINK_AQUI';
-    window.open(link, '_blank');
-    showToast('¡Gracias por tu apoyo! 💙');
-}
+1. Espera a que termine el Gradle sync.
+2. Para probar en un dispositivo o emulador: **Run**.
+3. Para generar APK/AAB: **Build → Generate Signed App Bundle / APK**.
+
+Para compilar un APK debug desde terminal dentro de `android/`:
+
+```bash
+cd android
+gradlew.bat assembleDebug
 ```
 
-#### PayPal
-Crea tu link en [PayPal.me](https://www.paypal.com/paypalme/) y actualiza:
+El APK quedará en `android/app/build/outputs/apk/debug/`.
 
-```javascript
-function openPayPal() {
-    const link = 'https://www.paypal.com/paypalme/TUUSUARIO';
-    window.open(link, '_blank');
-    showToast('¡Gracias por tu apoyo! 💛');
-}
+## Actualizar iconos y splash Android
+
+Los archivos fuente están en `assets/`:
+
+```bash
+npm run icons
+npm run assets:android
 ```
 
-### Cambiar Colores
-En el CSS (dentro del `<style>`), modifica las variables:
+`npm run icons` regenera los PNG de PWA y assets con `scripts/generate_icons.py`.
 
-```css
-:root {
-    --primary: #6366f1;        /* Color principal */
-    --secondary: #ec4899;       /* Color secundario */
-    --success: #10b981;         /* Color de éxito */
-    --danger: #ef4444;          /* Color de peligro */
-}
+## Estructura del proyecto
+
+```text
+src/
+  pages/index.astro          # Página principal
+  layouts/BaseLayout.astro   # HTML base, tema y PWA
+  styles/global.css          # Diseño responsive claro/oscuro
+  scripts/calculator.ts      # Lógica de cálculo y recetas
+  scripts/theme.ts           # Tema claro/oscuro
+  scripts/pwa.ts             # Service Worker e instalación
+  config/support.ts          # Llave Bre-B, Ko-fi y WhatsApp
+public/
+  manifest.webmanifest       # Configuración PWA
+  sw.js                      # Service Worker offline
+  icons/                     # Iconos PWA
+assets/                      # Icono y splash para Android
+android/                     # Proyecto nativo Capacitor
+capacitor.config.json        # Configuración Android
+vercel.json                  # Headers para PWA en Vercel
 ```
 
-## 📱 Instalar como App
+## Privacidad
 
-### En Android:
-1. Abre la app en Chrome
-2. Aparecerá un banner "Instalar app"
-3. O usa el menú ⋮ → "Agregar a pantalla de inicio"
+Las recetas y los datos del formulario se guardan en `localStorage` del dispositivo. No hay backend ni envío de información a servidores.
 
-### En iOS:
-1. Abre en Safari
-2. Toca el botón de compartir 
-3. Selecciona "Agregar a pantalla de inicio"
+## Despliegue en Vercel
 
-### En Desktop:
-1. Abre en Chrome/Edge
-2. Mira el ícono de instalación en la barra de direcciones
-3. O usa el menú → "Instalar Calculadora de Rentabilidad"
+Vercel detecta Astro automáticamente. Configura:
 
-## 🗂️ Archivos del Proyecto
+- **Framework preset**: Astro
+- **Build command**: `npm run build`
+- **Output directory**: `dist`
 
-```
-├── calculadora-recetas.html   # Aplicación principal
-├── manifest.json              # Configuración PWA
-├── sw.js                      # Service Worker (funcionalidad offline)
-└── README.md                  # Este archivo
-```
-
-## 💡 Consejos de Uso
-
-### Para Buñuelos (Ejemplo Real)
-**Ingredientes base:**
-- Harina de maíz: 500g - $4,000
-- Queso costeño: 400g - $12,000
-- Huevos: 4 und - $2,400
-- Mantequilla: 50g - $1,000
-
-**Unidades producidas:** 40 buñuelos  
-**Precio de venta sugerido:** $1,500 c/u  
-
-La app te mostrará si es rentable y cuánto ganas por cada buñuelo.
-
-### Tips:
-- 💡 Incluye TODO: hasta el gas y los empaques
-- 💡 Valora tu tiempo (mano de obra)
-- 💡 Actualiza precios regularmente
-- 💡 Guarda variaciones de la misma receta
-- 💡 Compara márgenes entre productos
-
-## 🐛 Solución de Problemas
-
-**La app no se instala:**
-- Verifica que estés usando HTTPS o localhost
-- Asegúrate de que el Service Worker esté activo
-- Prueba en modo incógnito
-
-**No guarda los datos:**
-- Verifica que las cookies/localStorage estén habilitadas
-- No uses modo incógnito para datos permanentes
-
-**No funciona offline:**
-- Asegúrate de haber visitado la app al menos una vez online
-- Verifica que el Service Worker esté registrado (F12 → Application → Service Workers)
-
-## 🔐 Privacidad
-
-- ✅ Todos los datos se guardan SOLO en tu dispositivo
-- ✅ No hay servidor externo
-- ✅ No se envía información a internet
-- ✅ Tus recetas son 100% privadas
-
-## 📄 Licencia
-
-Libre para uso personal y comercial. ¡Disfruta y que sea rentable! 🚀
-
-## 🤝 Contribuciones
-
-¿Tienes ideas para mejorar la app? ¡Las sugerencias son bienvenidas!
-
----
-
-**Desarrollado con ❤️ para emprendedores**
-
-¿Te fue útil? ¡Invítame un café! ☕
+`vercel.json` ya incluye headers para `sw.js`, `manifest.webmanifest` e iconos.
