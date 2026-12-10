@@ -10,6 +10,7 @@ Aplicación Astro instalable como PWA y empaquetable como app Android con Capaci
 - **Comisiones por canal de venta**: calcula ingreso bruto, ingreso neto y rentabilidad real.
 - **Métricas avanzadas**: costo total, costo unitario, ganancia total/unitaria, margen neto, retorno sobre costo, punto de equilibrio y precio mínimo sugerido.
 - **Recetas guardadas localmente**: guardar, cargar, eliminar, exportar e importar.
+- **Resumen responsive**: en escritorio queda fijo al lado del formulario; en móvil aparece después de los cálculos para mantener el orden de uso.
 - **Modo claro y oscuro**: cambia automáticamente según el sistema o manualmente.
 - **PWA instalable**: funciona offline después de la primera carga.
 - **Android nativo**: proyecto Capacitor listo para generar APK/AAB.

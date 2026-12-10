@@ -941,7 +941,6 @@ a {
 
   .summary-card {
     position: static;
-    order: -1;
   }
 
   .item-card {
