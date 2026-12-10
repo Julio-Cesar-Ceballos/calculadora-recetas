@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { APP_VERSION } from '../config/app';
 import {
   SUPPORT_CONFIG,
   buildWhatsAppUrl,
@@ -54,7 +55,7 @@ const socialLinks = [
     <section class="hero" aria-label="Presentación">
       <div class="hero-card">
         <div>
-          <h2>Sabe exactamente cuánto ganas por cada unidad</h2>
+          <h2>Sabes exactamente cuánto ganas por cada unidad</h2>
           <p>
             Suma ingredientes por cantidad y costo unitario, mano de obra, materiales,
             costos fijos y comisiones para obtener una rentabilidad realista.
@@ -442,7 +443,7 @@ const socialLinks = [
     </section>
 
     <footer class="footer">
-      <p>Calculadora de Rentabilidad · Privacidad local: tus recetas se guardan solo en este dispositivo.</p>
+      <p>Calculadora de Rentabilidad v{APP_VERSION} · Privacidad local: tus recetas se guardan solo en este dispositivo.</p>
     </footer>
 
     <div class="modal-backdrop" id="recipesModal" aria-hidden="true">
@@ -468,6 +469,15 @@ const socialLinks = [
           <div id="savedRecipesList"></div>
         </div>
       </div>
+    </div>
+
+    <div id="updatePrompt" class="update-prompt" role="alert" aria-live="polite">
+      <div class="update-text">
+        <strong>Nueva versión disponible</strong>
+        <span>Actualiza para ver los últimos cambios e icono.</span>
+      </div>
+      <button id="updateNowButton" class="btn btn-primary btn-small" type="button">Actualizar</button>
+      <button id="updateLaterButton" class="btn btn-secondary btn-small" type="button">Luego</button>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>

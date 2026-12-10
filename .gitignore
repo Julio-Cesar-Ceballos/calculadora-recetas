@@ -16,6 +16,9 @@ package-lock.json
 .astro/
 dist/
 
+# documentos
+docs/
+
 # Android / Capacitor
 android/.gradle/
 android/app/build/

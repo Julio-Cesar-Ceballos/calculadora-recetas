@@ -80,6 +80,21 @@ Si un campo de apoyo queda vacío, su botón aparecerá deshabilitado.
 
 En desarrollo local también puedes probar la instalación desde `http://localhost:4321`.
 
+## Actualizaciones de la PWA
+
+La app detecta nuevas versiones del service worker y muestra un aviso con el botón **Actualizar**. En Android, la PWA instalada recarga con los nuevos cambios cuando el usuario acepta la actualización.
+
+Para publicar una actualización:
+
+1. Sube `APP_VERSION` en `src/config/app.ts`.
+2. Sube el sufijo de `CACHE_NAME` en `public/sw.js` si quieres forzar limpieza completa de caché.
+3. Ejecuta `npm run build` y despliega `dist/`.
+4. Los usuarios con la PWA instalada verán el aviso **Nueva versión disponible** la próxima vez que abran la app o cuando vuelva a estar visible.
+
+Si cambian el nombre o el icono del manifest, Android/Chrome puede tardar en refrescar el acceso directo. En ese caso el usuario puede eliminar la PWA instalada y volver a instalarla desde el navegador; el service worker ya trae la versión nueva.
+
+La app Android generada con Capacitor no se actualiza sola: para publicar cambios hay que volver a ejecutar `npm run cap:android`, generar un nuevo APK/AAB y distribuirlo.
+
 ## Generar la app Android con Capacitor
 
 El proyecto incluye `capacitor.config.json` y la carpeta `android/`.

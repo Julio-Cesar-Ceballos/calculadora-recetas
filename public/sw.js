@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calculadora-rentabilidad-v2';
+const CACHE_NAME = 'calculadora-rentabilidad-v3';
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
@@ -14,7 +14,6 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).catch(() => undefined)
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -28,6 +27,12 @@ self.addEventListener('activate', (event) => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 async function networkFirst(request) {
