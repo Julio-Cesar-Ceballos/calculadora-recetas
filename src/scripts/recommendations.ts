@@ -73,7 +73,20 @@ function renderItem(item: BannerItem) {
 
   const heading = document.createElement('h3');
   heading.className = 'recommendation-title';
-  heading.textContent = item.title || 'Recomendación';
+  const titleText = item.title || 'Recomendación';
+  heading.textContent = '';
+
+  // Efecto de escritura (typewriter)
+  let i = 0;
+  const speed = 50;
+  function typeWriter() {
+    if (i < titleText.length) {
+      heading.textContent += titleText.charAt(i);
+      i++;
+      setTimeout(typeWriter, speed);
+    }
+  }
+  setTimeout(typeWriter, 100);
 
   if (item.description) {
     const description = document.createElement('p');
