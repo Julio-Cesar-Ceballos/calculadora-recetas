@@ -123,7 +123,7 @@ async function loadRecommendations() {
     console.log('[recommendations] Response status:', response.status);
 
     if (!response.ok) {
-      section.hidden = true;
+      section.setAttribute('hidden', '');
       return;
     }
 
@@ -136,7 +136,7 @@ async function loadRecommendations() {
     console.log('[recommendations] Parsed banner.enabled =', banner?.enabled, 'items.length =', items.length);
 
     if (!banner?.enabled || items.length === 0) {
-      section.hidden = true;
+      section.setAttribute('hidden', '');
       console.log('[recommendations] Hiding section: banner enabled =', banner?.enabled, 'items count =', items.length);
       return;
     }
@@ -145,10 +145,10 @@ async function loadRecommendations() {
     subtitleElement.textContent = banner.subtitle || '';
     grid.replaceChildren();
     items.forEach((item) => grid.append(renderItem(item)));
-    section.hidden = false;
+    section.removeAttribute('hidden');
     console.log('[recommendations] Section shown with', items.length, 'items');
   } catch (error) {
     console.error('[recommendations] Error loading recommendations:', error);
-    section.hidden = true;
+    section.setAttribute('hidden', '');
   }
 }
