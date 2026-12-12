@@ -71,43 +71,63 @@ async function saveBanner(db, body) {
   const darkText = cleanHex(body.colors?.dark?.text);
   const gradientColor = cleanHex(body.colors?.gradient);
 
-  await db.execute({
-    sql: `
-      INSERT INTO banner_settings (
-        id, title, subtitle, enabled,
-        effect_illumination, effect_flicker, effect_pulsate,
-        light_primary, light_accent, light_bg, light_text,
-        dark_primary, dark_accent, dark_bg, dark_text,
-        gradient_color,
-        updated_at
-      ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
-      ON CONFLICT(id) DO UPDATE SET
-        title = excluded.title,
-        subtitle = excluded.subtitle,
-        enabled = excluded.enabled,
-        effect_illumination = excluded.effect_illumination,
-        effect_flicker = excluded.effect_flicker,
-        effect_pulsate = excluded.effect_pulsate,
-        light_primary = excluded.light_primary,
-        light_accent = excluded.light_accent,
-        light_bg = excluded.light_bg,
-        light_text = excluded.light_text,
-        dark_primary = excluded.dark_primary,
-        dark_accent = excluded.dark_accent,
-        dark_bg = excluded.dark_bg,
-        dark_text = excluded.dark_text,
-        gradient_color = excluded.gradient_color,
-        updated_at = excluded.updated_at
-    `,
-    args: [
-      title, subtitle, enabled,
-      effectIllumination, effectFlicker, effectPulsate,
-      lightPrimary, lightAccent, lightBg, lightText,
-      darkPrimary, darkAccent, darkBg, darkText,
-      gradientColor
-    ]
-    ]
-  });
+  // Intentar guardar con columnas nuevas, si falla usar query básico
+  try {
+    await db.execute({
+      sql: `
+        INSERT INTO banner_settings (
+          id, title, subtitle, enabled,
+          effect_illumination, effect_flicker, effect_pulsate,
+          light_primary, light_accent, light_bg, light_text,
+          dark_primary, dark_accent, dark_bg, dark_text,
+          gradient_color,
+          updated_at
+        ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+        ON CONFLICT(id) DO UPDATE SET
+          title = excluded.title,
+          subtitle = excluded.subtitle,
+          enabled = excluded.enabled,
+          effect_illumination = excluded.effect_illumination,
+          effect_flicker = excluded.effect_flicker,
+          effect_pulsate = excluded.effect_pulsate,
+          light_primary = excluded.light_primary,
+          light_accent = excluded.light_accent,
+          light_bg = excluded.light_bg,
+          light_text = excluded.light_text,
+          dark_primary = excluded.dark_primary,
+          dark_accent = excluded.dark_accent,
+          dark_bg = excluded.dark_bg,
+          dark_text = excluded.dark_text,
+          gradient_color = excluded.gradient_color,
+          updated_at = excluded.updated_at
+      `,
+      args: [
+        title, subtitle, enabled,
+        effectIllumination, effectFlicker, effectPulsate,
+        lightPrimary, lightAccent, lightBg, lightText,
+        darkPrimary, darkAccent, darkBg, darkText,
+        gradientColor
+      ]
+    });
+  } catch (error) {
+    // Si falla por columnas faltantes, usar query básico
+    if (error.message?.includes('no such column')) {
+      await db.execute({
+        sql: `
+          INSERT INTO banner_settings (id, title, subtitle, enabled, updated_at)
+          VALUES (1, ?, ?, ?, datetime('now'))
+          ON CONFLICT(id) DO UPDATE SET
+            title = excluded.title,
+            subtitle = excluded.subtitle,
+            enabled = excluded.enabled,
+            updated_at = excluded.updated_at
+        `,
+        args: [title, subtitle, enabled]
+      });
+    } else {
+      throw error;
+    }
+  }
 }
 
 function cleanHex(value) {
