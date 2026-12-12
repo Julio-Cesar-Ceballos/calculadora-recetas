@@ -1014,6 +1014,40 @@ a {
   max-width: 980px;
 }
 
+.color-field {
+  position: relative;
+}
+
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.color-swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+  border-color: var(--primary);
+  z-index: 1;
+}
+
+.color-swatch:active {
+  transform: scale(0.95);
+}
+
 .color-picker-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

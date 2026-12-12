@@ -70,6 +70,50 @@ const darkBgInput = document.getElementById('darkBg') as HTMLInputElement;
 const darkTextInput = document.getElementById('darkText') as HTMLInputElement;
 const gradientColorInput = document.getElementById('gradientColor') as HTMLInputElement;
 const saveBannerButton = document.getElementById('saveBannerButton') as HTMLButtonElement;
+
+// Paleta de colores predefinidos
+const COLOR_PALETTE = [
+  '#7c3aed', // Morado (default)
+  '#ef4444', // Rojo
+  '#f97316', // Naranja
+  '#eab308', // Amarillo
+  '#22c55e', // Verde
+  '#06b6d4', // Cian
+  '#3b82f6', // Azul
+  '#8b5cf6', // Violeta
+  '#ec4899', // Rosa
+  '#1e293b', // Gris oscuro
+  '#64748b', // Gris medio
+  '#94a3b8', // Gris claro
+  '#f8fafc', // Blanco suave
+  '#0f172a', // Azul oscuro
+  '#1e1b4b', // Índigo oscuro
+  '#312e81', // Índigo
+];
+
+// Inicializar paletas de colores
+function initColorPalettes() {
+  const palettes = document.querySelectorAll<HTMLElement>('.color-palette');
+  palettes.forEach(palette => {
+    const targetId = palette.dataset.target;
+    if (!targetId) return;
+
+    COLOR_PALETTE.forEach(color => {
+      const swatch = document.createElement('button');
+      swatch.type = 'button';
+      swatch.className = 'color-swatch';
+      swatch.style.backgroundColor = color;
+      swatch.title = color;
+      swatch.addEventListener('click', () => {
+        const input = document.getElementById(targetId) as HTMLInputElement;
+        if (input) input.value = color;
+      });
+      palette.appendChild(swatch);
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initColorPalettes);
 const addItemButton = document.getElementById('addItemButton') as HTMLButtonElement;
 const itemsList = document.getElementById('itemsList') as HTMLElement;
 const adminLogoutButton = document.getElementById('adminLogoutButton') as HTMLButtonElement;
