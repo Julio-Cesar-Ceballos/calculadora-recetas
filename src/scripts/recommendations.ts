@@ -20,7 +20,21 @@ type BannerItem = {
 };
 
 type BannerData = {
-  banner: { title: string; subtitle: string; enabled: boolean };
+  banner: {
+    title: string;
+    subtitle: string;
+    enabled: boolean;
+    effects: {
+      illumination: boolean;
+      flicker: boolean;
+      pulsate: boolean;
+    };
+    colors: {
+      light: { primary: string; accent: string; bg: string; text: string };
+      dark: { primary: string; accent: string; bg: string; text: string };
+      gradient: string;
+    };
+  };
   items: BannerItem[];
 };
 
@@ -156,6 +170,25 @@ async function loadRecommendations() {
 
     titleElement.textContent = banner.title || 'Recomendaciones para ganar comisiones';
     subtitleElement.textContent = banner.subtitle || '';
+
+    // Aplicar efectos visuales
+    if (banner.effects?.illumination) section.classList.add('effect-illumination');
+    else section.classList.remove('effect-illumination');
+
+    if (banner.effects?.flicker) section.classList.add('effect-flicker');
+    else section.classList.remove('effect-flicker');
+
+    if (banner.effects?.pulsate) section.classList.add('effect-pulsate');
+    else section.classList.remove('effect-pulsate');
+
+    // Aplicar colores personalizados
+    applyThemeColors(banner.colors);
+
+    // Aplicar color de gradiente
+    if (banner.colors?.gradient) {
+      applyGradientColor(banner.colors.gradient);
+    }
+
     grid.replaceChildren();
     items.forEach((item) => grid.append(renderItem(item)));
     section.removeAttribute('hidden');
@@ -164,4 +197,40 @@ async function loadRecommendations() {
     console.error('[recommendations] Error loading recommendations:', error);
     section.setAttribute('hidden', '');
   }
+}
+
+function applyThemeColors(colors: BannerData['banner']['colors']) {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme === 'dark';
+  const theme = isDark ? colors.dark : colors.light;
+
+  if (!theme) return;
+
+  if (theme.primary) root.style.setProperty('--primary', theme.primary);
+  if (theme.accent) root.style.setProperty('--accent', theme.accent);
+  if (theme.bg) root.style.setProperty('--bg', theme.bg);
+  if (theme.text) root.style.setProperty('--text', theme.text);
+}
+
+function applyGradientColor(color: string) {
+  const root = document.documentElement;
+  if (!color) return;
+  root.style.setProperty('--primary', color);
+  root.style.setProperty('--primary-strong', color);
+  const lighter = lightenColor(color, 20);
+  root.style.setProperty('--primary-soft', lighter);
+}
+
+function lightenColor(hex: string, percent: number): string {
+  const num = parseInt(hex.replace('#', ''), 16);
+  const amt = Math.round(2.55 * percent);
+  const R = (num >> 16) + amt;
+  const G = (num >> 8 & 0x00FF) + amt;
+  const B = (num & 0x0000FF) + amt;
+  return '#' + (
+    0x1000000 +
+    (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+    (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+    (B < 255 ? (B < 1 ? 0 : B) : 255)
+  ).toString(16).slice(1);
 }

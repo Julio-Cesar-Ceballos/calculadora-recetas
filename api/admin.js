@@ -57,19 +57,65 @@ async function saveBanner(db, body) {
   const title = cleanText(body.title, 160) || 'Recomendaciones para ganar comisiones';
   const subtitle = cleanText(body.subtitle, 300);
   const enabled = toEnabledFlag(body.enabled);
+  const effectIllumination = toEnabledFlag(body.effects?.illumination);
+  const effectFlicker = toEnabledFlag(body.effects?.flicker);
+  const effectPulsate = toEnabledFlag(body.effects?.pulsate);
+
+  const lightPrimary = cleanHex(body.colors?.light?.primary);
+  const lightAccent = cleanHex(body.colors?.light?.accent);
+  const lightBg = cleanHex(body.colors?.light?.bg);
+  const lightText = cleanHex(body.colors?.light?.text);
+  const darkPrimary = cleanHex(body.colors?.dark?.primary);
+  const darkAccent = cleanHex(body.colors?.dark?.accent);
+  const darkBg = cleanHex(body.colors?.dark?.bg);
+  const darkText = cleanHex(body.colors?.dark?.text);
+  const gradientColor = cleanHex(body.colors?.gradient);
 
   await db.execute({
     sql: `
-      INSERT INTO banner_settings (id, title, subtitle, enabled, updated_at)
-      VALUES (1, ?, ?, ?, datetime('now'))
+      INSERT INTO banner_settings (
+        id, title, subtitle, enabled,
+        effect_illumination, effect_flicker, effect_pulsate,
+        light_primary, light_accent, light_bg, light_text,
+        dark_primary, dark_accent, dark_bg, dark_text,
+        gradient_color,
+        updated_at
+      ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
       ON CONFLICT(id) DO UPDATE SET
         title = excluded.title,
         subtitle = excluded.subtitle,
         enabled = excluded.enabled,
+        effect_illumination = excluded.effect_illumination,
+        effect_flicker = excluded.effect_flicker,
+        effect_pulsate = excluded.effect_pulsate,
+        light_primary = excluded.light_primary,
+        light_accent = excluded.light_accent,
+        light_bg = excluded.light_bg,
+        light_text = excluded.light_text,
+        dark_primary = excluded.dark_primary,
+        dark_accent = excluded.dark_accent,
+        dark_bg = excluded.dark_bg,
+        dark_text = excluded.dark_text,
+        gradient_color = excluded.gradient_color,
         updated_at = excluded.updated_at
     `,
-    args: [title, subtitle, enabled]
+    args: [
+      title, subtitle, enabled,
+      effectIllumination, effectFlicker, effectPulsate,
+      lightPrimary, lightAccent, lightBg, lightText,
+      darkPrimary, darkAccent, darkBg, darkText,
+      gradientColor
+    ]
+    ]
   });
+}
+
+function cleanHex(value) {
+  const raw = cleanText(value, 7);
+  if (!raw) return null;
+  if (/^#[0-9a-fA-F]{6}$/.test(raw)) return raw;
+  if (/^[0-9a-fA-F]{6}$/.test(raw)) return `#${raw}`;
+  return null;
 }
 
 async function saveItem(db, body) {

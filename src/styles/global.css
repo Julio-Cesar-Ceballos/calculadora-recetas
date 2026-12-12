@@ -678,6 +678,41 @@ a {
   margin-top: 1.5rem;
 }
 
+.note-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+  margin-bottom: 1rem;
+}
+
+.note-card svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.note-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.note-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.note-info svg {
+  color: var(--primary);
+}
+
 .support-grid {
   display: grid;
   gap: 1rem;
@@ -946,8 +981,57 @@ a {
   color: #ff0000;
 }
 
+/* Efectos visuales del banner */
+.recommendations-section.effect-illumination {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(circle at center, var(--primary-soft), transparent 70%);
+}
+
+.recommendations-section.effect-flicker .recommendation-title {
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+  52% { opacity: 1; }
+  54% { opacity: 0.5; }
+  56% { opacity: 1; }
+}
+
+.recommendations-section.effect-pulsate {
+  animation: pulsate 4s ease-in-out infinite;
+}
+
+@keyframes pulsate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
 .admin-shell {
   max-width: 980px;
+}
+
+.color-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.color-swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+  border-color: var(--primary);
 }
 
 .admin-login-card {
@@ -995,6 +1079,10 @@ a {
 @media (min-width: 760px) {
   .admin-grid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

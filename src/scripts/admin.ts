@@ -28,7 +28,21 @@ type BannerItem = Omit<ItemData, 'id' | 'links'> & {
 };
 
 type BannerData = {
-  banner: { title: string; subtitle: string; enabled: boolean };
+  banner: {
+    title: string;
+    subtitle: string;
+    enabled: boolean;
+    effects: {
+      illumination: boolean;
+      flicker: boolean;
+      pulsate: boolean;
+    };
+    colors: {
+      light: { primary: string; accent: string; bg: string; text: string };
+      dark: { primary: string; accent: string; bg: string; text: string };
+      gradient: string;
+    };
+  };
   items: BannerItem[];
 };
 
@@ -43,6 +57,18 @@ const adminApp = document.getElementById('adminApp') as HTMLElement;
 const bannerTitleInput = document.getElementById('bannerTitle') as HTMLInputElement;
 const bannerSubtitleInput = document.getElementById('bannerSubtitle') as HTMLInputElement;
 const bannerEnabledInput = document.getElementById('bannerEnabled') as HTMLInputElement;
+const effectIlluminationInput = document.getElementById('effectIllumination') as HTMLInputElement;
+const effectFlickerInput = document.getElementById('effectFlicker') as HTMLInputElement;
+const effectPulsateInput = document.getElementById('effectPulsate') as HTMLInputElement;
+const lightPrimaryInput = document.getElementById('lightPrimary') as HTMLInputElement;
+const lightAccentInput = document.getElementById('lightAccent') as HTMLInputElement;
+const lightBgInput = document.getElementById('lightBg') as HTMLInputElement;
+const lightTextInput = document.getElementById('lightText') as HTMLInputElement;
+const darkPrimaryInput = document.getElementById('darkPrimary') as HTMLInputElement;
+const darkAccentInput = document.getElementById('darkAccent') as HTMLInputElement;
+const darkBgInput = document.getElementById('darkBg') as HTMLInputElement;
+const darkTextInput = document.getElementById('darkText') as HTMLInputElement;
+const gradientColorInput = document.getElementById('gradientColor') as HTMLInputElement;
 const saveBannerButton = document.getElementById('saveBannerButton') as HTMLButtonElement;
 const addItemButton = document.getElementById('addItemButton') as HTMLButtonElement;
 const itemsList = document.getElementById('itemsList') as HTMLElement;
@@ -109,6 +135,18 @@ function renderBanner(banner: BannerData['banner']) {
   bannerTitleInput.value = banner.title || '';
   bannerSubtitleInput.value = banner.subtitle || '';
   bannerEnabledInput.checked = Boolean(banner.enabled);
+  effectIlluminationInput.checked = Boolean(banner.effects?.illumination);
+  effectFlickerInput.checked = Boolean(banner.effects?.flicker);
+  effectPulsateInput.checked = Boolean(banner.effects?.pulsate);
+  lightPrimaryInput.value = banner.colors?.light?.primary || '';
+  lightAccentInput.value = banner.colors?.light?.accent || '';
+  lightBgInput.value = banner.colors?.light?.bg || '';
+  lightTextInput.value = banner.colors?.light?.text || '';
+  darkPrimaryInput.value = banner.colors?.dark?.primary || '';
+  darkAccentInput.value = banner.colors?.dark?.accent || '';
+  darkBgInput.value = banner.colors?.dark?.bg || '';
+  darkTextInput.value = banner.colors?.dark?.text || '';
+  gradientColorInput.value = banner.colors?.gradient || '';
 }
 
 function blankItem(): ItemData {
@@ -391,7 +429,27 @@ saveBannerButton.addEventListener('click', async () => {
         action: 'save_banner',
         title: bannerTitleInput.value,
         subtitle: bannerSubtitleInput.value,
-        enabled: bannerEnabledInput.checked
+        enabled: bannerEnabledInput.checked,
+        effects: {
+          illumination: effectIlluminationInput.checked,
+          flicker: effectFlickerInput.checked,
+          pulsate: effectPulsateInput.checked
+        },
+        colors: {
+          light: {
+            primary: lightPrimaryInput.value,
+            accent: lightAccentInput.value,
+            bg: lightBgInput.value,
+            text: lightTextInput.value
+          },
+          dark: {
+            primary: darkPrimaryInput.value,
+            accent: darkAccentInput.value,
+            bg: darkBgInput.value,
+            text: darkTextInput.value
+          },
+          gradient: gradientColorInput.value
+        }
       })
     });
     renderBanner(data.banner);

@@ -7,6 +7,21 @@ CREATE TABLE IF NOT EXISTS banner_settings (
   title TEXT NOT NULL DEFAULT 'Recomendaciones para ganar comisiones',
   subtitle TEXT NOT NULL DEFAULT 'Recetas con enlaces de productos y videos para recomendar.',
   enabled INTEGER NOT NULL DEFAULT 1,
+  -- Efectos visuales
+  effect_illumination INTEGER NOT NULL DEFAULT 0,
+  effect_flicker INTEGER NOT NULL DEFAULT 0,
+  effect_pulsate INTEGER NOT NULL DEFAULT 0,
+  -- Colores personalizados (formato HEX, vacío = default)
+  light_primary TEXT DEFAULT '',
+  light_accent TEXT DEFAULT '',
+  light_bg TEXT DEFAULT '',
+  light_text TEXT DEFAULT '',
+  dark_primary TEXT DEFAULT '',
+  dark_accent TEXT DEFAULT '',
+  dark_bg TEXT DEFAULT '',
+  dark_text TEXT DEFAULT '',
+  -- Color del gradiente de fondo (formato HEX, vacío = morado por defecto)
+  gradient_color TEXT DEFAULT '',
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

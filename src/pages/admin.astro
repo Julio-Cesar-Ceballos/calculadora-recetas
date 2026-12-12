@@ -39,7 +39,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="card-header">
           <div>
             <h2 class="card-title">Banner principal</h2>
-            <p class="card-subtitle">Título, subtítulo y visibilidad de la sección pública.</p>
+            <p class="card-subtitle">Título, subtítulo, visibilidad y efectos visuales.</p>
           </div>
         </div>
         <div class="admin-grid admin-grid-2">
@@ -56,6 +56,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <input id="bannerEnabled" type="checkbox" />
           Mostrar sección en la app
         </label>
+
+        <h3 class="admin-links-title" style="margin-top: 1.5rem;">Efectos visuales</h3>
+        <div class="admin-grid admin-grid-3">
+          <label class="admin-check">
+            <input id="effectIllumination" type="checkbox" />
+            Iluminación (brillo alrededor)
+          </label>
+          <label class="admin-check">
+            <input id="effectFlicker" type="checkbox" />
+            Títulos titilantes
+          </label>
+          <label class="admin-check">
+            <input id="effectPulsate" type="checkbox" />
+            Efecto encendido/apagado
+          </label>
+        </div>
+
+        <h3 class="admin-links-title" style="margin-top: 1.5rem;">Colores personalizados (opcional)</h3>
+        <p class="admin-muted">Deja vacío para usar los colores por defecto. Formato HEX: #7c3aed</p>
+        <div class="admin-grid admin-grid-2">
+          <div class="field">
+            <label for="lightPrimary">Primario (claro)</label>
+            <input id="lightPrimary" type="text" placeholder="#7c3aed" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="lightAccent">Acento (claro)</label>
+            <input id="lightAccent" type="text" placeholder="#0ea5e9" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="lightBg">Fondo (claro)</label>
+            <input id="lightBg" type="text" placeholder="#f4f6fb" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="lightText">Texto (claro)</label>
+            <input id="lightText" type="text" placeholder="#172033" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="darkPrimary">Primario (oscuro)</label>
+            <input id="darkPrimary" type="text" placeholder="#a78bfa" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="darkAccent">Acento (oscuro)</label>
+            <input id="darkAccent" type="text" placeholder="#38bdf8" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="darkBg">Fondo (oscuro)</label>
+            <input id="darkBg" type="text" placeholder="#0b1020" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="darkText">Texto (oscuro)</label>
+            <input id="darkText" type="text" placeholder="#eef2ff" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="gradientColor">Color del gradiente de fondo</label>
+            <input id="gradientColor" type="text" placeholder="#7c3aed (morado por defecto)" autocomplete="off" />
+          </div>
+        </div>
+
         <div class="form-actions">
           <button id="saveBannerButton" class="btn btn-primary" type="button">Guardar banner</button>
         </div>
